@@ -10,8 +10,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env: 
-      backrest_version: "2.60.0"
-      docker_backrest_version: "v0.41"
+      backrest_version: "2.60.2"
+      docker_backrest_version: "v0.43"
       build_platforms: "linux/amd64,linux/arm64"
     steps:
       - name: Set up go 1.27
@@ -23,6 +23,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Check Go dependencies
+        run: |
+          make deps
+          changes=$(git status --porcelain -- go.mod go.sum vendor/)
+          if [[ -n "$changes" ]]; then
+            echo "$changes"
+            echo "Run make deps and commit the resulting changes."
+            exit 1
+          fi
+
       - name: Build and test
         run: |
           go test -v -timeout=100s -covermode=count -coverprofile=$GITHUB_WORKSPACE/coverage.out ./...
@@ -33,7 +43,7 @@ jobs:
       - name: Run linters
         uses: golangci/golangci-lint-action@v9
         with:
-          version: v2.14.0
+          version: v2.16.0
         env:
           TZ: "Etc/UTC"
 
@@ -173,7 +183,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     env: 
-      goreleaser_version: "v2.20.2"
+      goreleaser_version: "v2.20.7"
     steps:
       - name: Set up go 1.27
         uses: actions/setup-go@v7

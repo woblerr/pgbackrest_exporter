@@ -82,18 +82,19 @@ func BuildContext() string {
 // Slog returns a slice of strings for use with structured logging.
 //
 // Example:
-// logger := promslog.New(promslog.Config{})
+// logger := promslog.New(&promslog.Config{})
 // logger.Info("Starting Prometheus Server", version.Slog()...)
 func Slog() []any {
 	return []any{
 		"version", Version,
-		"revision", Revision,
+		"revision", GetRevision(),
 		"branch", Branch,
 		"builduser", BuildUser,
 		"builddate", BuildDate,
 		"goversion", GoVersion,
 		"goos", GoOS,
 		"goarch", GoArch,
+		"tags", GetTags(),
 	}
 }
 
