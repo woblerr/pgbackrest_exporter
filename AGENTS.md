@@ -77,6 +77,8 @@ synchronized when e2e behavior or coverage changes.
 
 ## Verification
 
+- For dependency changes, run `make deps` before the Go checks.
+  It runs `go mod tidy` followed by `go mod vendor`.
 - For Go changes, run `make fmt`, `make test`, and `make lint`.
 - Focused tests are useful during iteration, but do not use them as the only final verification.
 - For build, Docker, or packaging changes, run the relevant Makefile target when practical.
@@ -100,8 +102,6 @@ synchronized when e2e behavior or coverage changes.
 - Add focused regression coverage for changed parsing, labels, metric values,
   command arguments, and error behavior.
 - Do not introduce `testify` or another test framework solely for convenience.
-- For dependency changes, update `go.mod` and `go.sum`, then regenerate committed
-  dependency sources with `go mod vendor`.
 
 ## Keep Synchronized
 

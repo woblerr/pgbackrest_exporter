@@ -7,8 +7,8 @@ BUILD_DATE := $(shell date +%Y-%m-%dT%H:%M:%S%z)
 BUILD_USER ?= pgbackrest_exporter
 SERVICE_CONF_DIR := /etc/systemd/system
 HTTP_PORT := 9854
-BACKREST_VERSION := 2.60.0
-DOCKER_BACKREST_VERSION := v0.41
+BACKREST_VERSION := 2.60.2
+DOCKER_BACKREST_VERSION := v0.43
 ROOT_DIR := $(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 DOCKER_CONTAINER_E2E := $(shell docker ps -a -q -f name=$(APP_NAME)_e2e)
 HTTP_PORT_E2E := $(shell echo $$((10000 + ($$RANDOM % 10000))))
@@ -19,6 +19,12 @@ LDFLAGS = -X github.com/prometheus/common/version.Version=$(BRANCH)-$(GIT_REV) \
 		  -X github.com/prometheus/common/version.Revision=$(GIT_REV) \
 		  -X github.com/prometheus/common/version.BuildDate=$(BUILD_DATE) \
 		  -X github.com/prometheus/common/version.BuildUser=$(BUILD_USER)
+
+.PHONY: deps
+deps:
+	@echo "Update dependencies for $(APP_NAME)"
+	go mod tidy
+	go mod vendor
 
 .PHONY: test
 test:
